@@ -275,6 +275,7 @@ $('mCard').onclick=()=>{mode='card';start()};
 $('mQuiz').onclick=()=>{mode='quiz';start()};
 $('set').onchange=$('dir').onchange=()=>start();
 sets();$('set').value='0';start();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body>
 </html>
