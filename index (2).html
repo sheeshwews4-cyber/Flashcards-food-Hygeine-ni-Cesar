@@ -184,6 +184,22 @@ HACCPプラン|ハサッププラン|HACCP plan
 労働安全|ろうどうあんぜん|Occupational safety
 労働災害|ろうどうさいがい|Work accidents (occupational accidents)`;
 const W=RAW.split('\n').map((l,i)=>{const [j,k,e]=l.split('|');return{i,j,k,e}});
+const T={};
+'あa いi うu えe おo かka きki くku けke こko さsa しshi すsu せse そso たta ちchi つtsu てte とto なna にni ぬnu ねne のno はha ひhi ふfu へhe ほho まma みmi むmu めme もmo やya ゆyu よyo らra りri るru れre ろro わwa をo んn がga ぎgi ぐgu げge ごgo ざza じji ずzu ぜze ぞzo だda ぢji づzu でde どdo ばba びbi ぶbu べbe ぼbo ぱpa ぴpi ぷpu ぺpe ぽpo ゔvu'.split(' ').forEach(p=>T[p[0]]=p.slice(1));
+function romaji(k){
+ const h=k.replace(/[ァ-ヴ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96));
+ let o='',dbl=false;
+ for(const c of h){
+  if(c==='っ'){dbl=true;continue}
+  if(c==='ー'){o+=o.slice(-1);continue}
+  if('ゃゅょ'.includes(c)){const v={'ゃ':'a','ゅ':'u','ょ':'o'}[c];o=o.slice(0,-1);o+=/(sh|ch|j)$/.test(o)?v:'y'+v;continue}
+  if('ぁぃぅぇぉ'.includes(c)){const v='aiueo'['ぁぃぅぇぉ'.indexOf(c)];o=o.slice(0,-1);if(o===''||/[aeiou ]$/.test(o))o+='w';o+=v;continue}
+  let r=T[c]||(c==='・'?' ':c);
+  if(dbl){r=(r.startsWith('ch')?'t':r[0])+r;dbl=false}
+  o+=r;
+ }
+ return o;
+}
 const $=id=>document.getElementById(id);
 let weak=new Set;
 try{weak=new Set(JSON.parse(localStorage.getItem('weak')||'[]'))}catch(e){}
@@ -209,9 +225,10 @@ function start(items){
 const ja=(t,c)=>`<div class="${c}" lang="ja">${t}</div>`;
 function front(w){
  const d=$('dir').value;
- return d==='ej'?`<div class="big">${w.e}</div>`:ja(w.j,'big');
+ if(d==='ej')return `<div class="big">${w.e}</div>`;
+ return ja(w.j,'big')+(d==='je'&&w.j!==w.k?ja(w.k,'kana'):'');
 }
-const back=w=>ja(w.j,'big')+ja(w.k,'kana')+`<div>${w.e}</div>`;
+const back=w=>ja(w.j,'big')+ja(w.k,'kana')+`<div class="small">${romaji(w.k)}</div>`+`<div>${w.e}</div>`;
 function btn(text,cls,fn,parent){
  const b=document.createElement('button');b.textContent=text;b.className=cls;b.onclick=fn;parent.appendChild(b);return b;
 }
