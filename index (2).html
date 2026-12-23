@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Food Hygiene Japanese: Flashcards &amp; Quiz</title>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef4f5;--card:#fff;--ink:#132b33;--mute:#56707a;--teal:#0b6e75;--on:#fff;--yellow:#f4c20d;--ok:#d6f2dc;--no:#fbdada;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1e23;--card:#182d34;--ink:#e8f3f4;--mute:#9db7bd;--teal:#5cc8ce;--on:#082023;--ok:#1e4a2c;--no:#57272a;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Zen Kaku Gothic New",system-ui,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+main{max-width:520px;margin:auto;padding:16px}
+h1{font-size:1.25rem;margin:0 0 12px;border-bottom:6px solid var(--yellow);padding-bottom:6px}
+button,select{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--teal);border-radius:10px;padding:10px;min-height:46px;cursor:pointer}
+button[aria-pressed=true],.main{background:var(--teal);color:var(--on)}
+button:focus-visible,select:focus-visible{outline:3px solid var(--yellow)}
+.row{display:flex;gap:8px;margin:8px 0}.row>*{flex:1;min-width:0}
+#info{color:var(--mute);display:flex;justify-content:space-between}
+#card{width:100%;min-height:300px;border-radius:16px;border-top:14px solid var(--yellow);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px;padding:20px;text-align:center}
+.big{font-size:2rem;font-weight:900;overflow-wrap:anywhere}
+.kana{font-size:1.15rem;color:var(--teal)}
+.small{font-size:.85rem;color:var(--mute)}
+.opt{display:block;width:100%;margin:8px 0;text-align:left;color:var(--ink)}
+.opt.ok{background:var(--ok)}.opt.no{background:var(--no)}
+</style>
+</head>
+<body>
+<main>
+<h1>Food hygiene Japanese <span lang="ja">食品衛生の言葉</span></h1>
+<div class="row"><button id="mCard">Flashcards</button><button id="mQuiz">Quiz</button></div>
+<div class="row">
+<select id="set" aria-label="Choose words"></select>
+<select id="dir" aria-label="Question type">
+<option value="je">Japanese → English</option>
+<option value="ej">English → Japanese</option>
+<option value="jk">Kanji → Reading</option>
+</select>
+</div>
+<div id="info"><span id="pos"></span><span id="score"></span></div>
+<div id="view" aria-live="polite"></div>
+</main>
+<script>
+const RAW=`アニサキス|アニサキス|Anisakis
+アニサキス食中毒|アニサキスしょくちゅうどく|Food poisoning caused by Anisakis
+アレルギー反応|アレルギーはんのう|Allergic reaction
+アレルギー物質|アレルギーぶっしつ|Allergens (allergy-causing substances)
+アレルゲン|アレルゲン|Allergen
+安全カバー|あんぜんカバー|Safety cover
+安全靴|あんぜんぐつ|Safety shoes
+安全装置|あんぜんそうち|Safety equipment
+安全標識|あんぜんひょうしき|Safety signs
+安全保護具|あんぜんほごぐ|Protective safety gear
+異物|いぶつ|Foreign matter
+飲食料品製造業|いんしょくりょうひんせいぞうぎょう|Food and beverage manufacturing industry
+ウェルシュ菌|ウェルシュきん|Clostridium perfringens
+衛生管理|えいせいかんり|Hygiene management
+X線異物検出機|えっくすせんいぶつけんしゅつき|X-ray foreign matter detector
+エプロン|エプロン|Apron
+黄色ブドウ球菌|おうしょくブドウきゅうきん|Staphylococcus aureus
+汚染作業区域|おせんさぎょうくいき|Contaminated work area
+改善措置|かいぜんそち|Corrective actions
+解凍|かいとう|Thawing or Defrosting
+開封|かいふう|Opening (of packaging)
+加温|かおん|Warming
+化学的危害要因|かがくてききがいよういん|Chemical hazards
+加熱殺菌|かねつさっきん|Heat sterilization
+加熱調理|かねつちょうり|Heat cooking
+カバー付き長靴|カバーつきながぐつ|Boots with covers
+芽胞|がほう|Spores
+芽胞菌|がほうきん|Spore-forming bacteria
+感染症|かんせんしょう|Infectious disease
+カンピロバクター属菌|カンピロバクターぞくきん|Campylobacter spp.
+管理基準|かんりきじゅん|Management standards
+管理基準からの逸脱|かんりきじゅんからのいつだつ|Deviation from management standards
+危害要因|きがいよういん|Hazard factors
+危害要因分析|きがいよういんぶんせき|Hazard factor analysis
+危険予知訓練|きけんよちくんれん|Hazard prediction training
+寄生虫|きせいちゅう|Parasites
+記録|きろく|Records
+緊急停止ボタン|きんきゅうていしボタン|Emergency stop button
+金属探知機|きんぞくたんちき|Metal detector
+くさり手袋|くさりてぶくろ|Chain mesh gloves
+区分衛生管理|くぶんえいせいかんり|Separate hygiene management
+健康チェック|けんこうチェック|Health checks
+原材料の保管|げんざいりょうのほかん|Storage of raw materials
+交差汚染|こうさおせん|Cross-contamination
+硬質異物|こうしついぶつ|Hard foreign matter
+5S|ごせす|5S
+ゴム手袋|ゴムてぶくろ|Rubber gloves
+細菌|さいきん|Bacteria
+先入れ先出し|さきいれさきだし|First in, first out
+作業服|さぎょうふく|Work clothes
+作業手順書|さぎょうてじゅんしょ|Work procedure manual
+殺菌|さっきん|Sterilization
+サルモネラ属菌|サルモネラぞくきん|Salmonella spp.
+次亜塩素酸ナトリウム|じあえんそさんナトリウム|Sodium hypochlorite
+始業前点検|しぎょうまえてんけん|Pre-start inspection
+指差呼称|しさこしょう|Pointing and calling
+自然解凍|しぜんかいとう|Defrost naturally
+下処理|したしょり|Preparation (preliminary processing)
+しつけ|しつけ|Discipline
+習慣付け|しゅうかんづけ|Building habits
+充填|じゅうてん|Filling
+重要管理点|じゅうようかんりてん|Critical control point
+準清潔作業区域|じゅんせいけつさぎょうくいき|Semi-clean work area
+使用期限|しようきげん|Expiration Date/Use-by
+消費期限|しょうひきげん|Expiration date (consume-by date)
+賞味期限|しょうみきげん|Best-before date
+食中毒菌|しょくちゅうどくきん|Food poisoning bacteria
+食中毒予防の3原則|しょくちゅうどくよぼうのさんげんそく|Three principles of food poisoning prevention
+食品衛生|しょくひんえいせい|Food hygiene
+水冷|すいれい|Water cooling
+成型|せいけい|Molding
+清潔|せいけつ|Cleanliness (tidiness)
+清潔作業区域|せいけつさぎょうくいき|Clean work area
+清掃|せいそう|Cleaning
+整頓|せいとん|Organizing
+生物的危害要因|せいぶつてききがいよういん|Biological hazards
+整理|せいり|Sorting
+セレウス菌|セレウスきん|Bacillus cereus
+洗浄|せんじょう|Washing
+惣菜|そうざい|Side dishes
+惣菜製造業|そうざいせいぞうぎょう|Food manufacturing industry
+ゾーニング|ゾーニング|Zoning
+ソラニン|ソラニン|Solanine
+耐切創手袋|たいせっそうてぶくろ|Cut-resistant gloves
+耐熱エプロン|たいねつエプロン|Heat-resistant apron
+中心温度|ちゅうしんおんど|Core temperature
+腸炎ビブリオ|ちょうえんビブリオ|Vibrio parahaemolyticus
+腸管出血性大腸菌|ちょうかんしゅっけつせいだいちょうきん|Enterohemorrhagic E. coli
+調理器具|ちょうりきぐ|Cooking utensils
+手洗い|てあらい|Handwashing
+テストピース|テストピース|Test sample (specimen)
+手袋|てぶくろ|Gloves
+電源|でんげん|Switch
+毒素|どくそ|Poison (toxin)
+特定原材料|とくていげんざいりょう|Specific raw materials
+特定原材料に準ずるもの|とくていげんざいりょうにじゅんずるもの|Items equivalent to specific raw materials
+トッピング|トッピング|Topping
+ドリップ|ドリップ|Drip
+二次災害|にじさいがい|Secondary disaster
+熱中症|ねっちゅうしょう|Heat stroke
+ノロウイルス|ノロウイルス|Norovirus
+ノロウイルスが原因の食中毒を予防するための4原則|ノロウイルスがげんいんのしょくちゅうどくをよぼうするためのよんげんそく|Four principles for preventing norovirus food poisoning
+ハインリッヒの法則|ハインリッヒのほうそく|Heinrich's law
+ハザード|ハザード|Hazard
+ハザード分析|ハザードぶんせき|Hazard analysis
+HACCPによる衛生管理|ハサップによるえいせいかんり|HACCP-based hygiene management
+HACCPの7原則|ハサップのななげんそく|Seven principles of HACCP
+HACCPプラン|ハサッププラン|HACCP plan
+非加熱調理|ひかねつちょうり|Cooking without heating
+非常停止ボタン|ひじょうていしボタン|Emergency stop button
+ヒスタミン|ヒスタミン|Histamine
+ヒスタミン食中毒|ヒスタミンしょくちゅうどく|Food poisoning caused by histamine
+微生物|びせいぶつ|Microorganisms
+微生物検査|びせいぶつけんさ|Microbial testing
+ヒヤリ・ハット|ヒヤリ・ハット|Near miss
+ヒヤリ・ハット活動|ヒヤリ・ハットかつどう|Near-miss activities
+病原性微生物|びょうげんせいびせいぶつ|Pathogenic microorganisms
+風冷|ふうれい|Cold draft (cold air)
+フールプルーフ|フールプルーフ|Protection even without any effort to protect oneself
+フェールセーフ|フェールセーフ|Protection by automatically stopping the machine
+物理的危害要因|ぶつりてききがいよういん|Physical hazards
+ヘルメット|ヘルメット|Helmet
+弁当|べんとう|Lunch box
+包装|ほうそう|Packaging
+保管温度|ほかんおんど|Storage temperature
+保護メガネ|ほごメガネ|Protective glasses
+ボツリヌス菌|ぼつりぬすきん|Clostridium botulinum
+混ぜる|まぜる|Mixing / Stirring
+ミトン手袋|ミトンてぶくろ|Heat-resistant gloves (mitts)
+耳栓|みみせん|Earplugs (ear covers)
+メクセル手袋|メクセルてぶくろ|Cut-resistant gloves (Mexel-type)
+盛り付け|もりつけ|Food plating (arranging)
+薬剤|やくざい|Chemicals (agents)
+薬剤の管理|やくざいのかんり|Chemical management
+薬剤による殺菌|やくざいによるさっきん|Chemical sterilization
+流水|りゅうすい|Running water
+流水解凍|りゅうすいかいとう|Thawing under running water
+冷却|れいきゃく|Cooling
+冷凍|れいとう|Frozen
+冷凍庫|れいとうこ|Freezer
+労働安全|ろうどうあんぜん|Occupational safety
+労働災害|ろうどうさいがい|Work accidents (occupational accidents)`;
+const W=RAW.split('\n').map((l,i)=>{const [j,k,e]=l.split('|');return{i,j,k,e}});
+const $=id=>document.getElementById(id);
+let weak=new Set;
+try{weak=new Set(JSON.parse(localStorage.getItem('weak')||'[]'))}catch(e){}
+let mode='card',list=[],n=0,flip=false,right=0,missed=[];
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const r=Math.random()*(i+1)|0;[a[i],a[r]]=[a[r],a[i]]}return a};
+const save=()=>{try{localStorage.setItem('weak',JSON.stringify([...weak]))}catch(e){}};
+function sets(){
+ const v=$('set').value||'0';
+ let o=`<option value="all">All (${W.length})</option>`;
+ for(let s=0;s<W.length;s+=10)o+=`<option value="${s}">Words ${s+1}–${Math.min(s+10,W.length)}</option>`;
+ $('set').innerHTML=o+`<option value="weak">Still hard (${weak.size})</option>`;
+ $('set').value=v;
+}
+function start(items){
+ const v=$('set').value;
+ let a=items||(v==='all'?W:v==='weak'?W.filter(w=>weak.has(w.i)):W.slice(+v,+v+10));
+ if($('dir').value==='jk')a=a.filter(w=>w.j!==w.k);
+ list=shuffle(a);n=0;right=0;missed=[];flip=false;
+ $('mCard').setAttribute('aria-pressed',mode==='card');
+ $('mQuiz').setAttribute('aria-pressed',mode==='quiz');
+ show();
+}
+const ja=(t,c)=>`<div class="${c}" lang="ja">${t}</div>`;
+function front(w){
+ const d=$('dir').value;
+ return d==='ej'?`<div class="big">${w.e}</div>`:ja(w.j,'big');
+}
+const back=w=>ja(w.j,'big')+ja(w.k,'kana')+`<div>${w.e}</div>`;
+function btn(text,cls,fn,parent){
+ const b=document.createElement('button');b.textContent=text;b.className=cls;b.onclick=fn;parent.appendChild(b);return b;
+}
+function show(){
+ const V=$('view');V.innerHTML='';sets();
+ $('pos').textContent=list.length?`${Math.min(n+1,list.length)} / ${list.length}`:'';
+ $('score').textContent=`✓ ${right}`;
+ if(!list.length){V.textContent='No words here. Choose another set.';return}
+ if(n>=list.length){
+  V.innerHTML=`<p class="big">${right} / ${list.length}</p><p>${missed.length?'Review the ones you missed.':'Perfect score!'}</p>`;
+  if(missed.length){const m=missed;btn(`Retry ${m.length} missed`,'opt main',()=>start(m),V)}
+  btn('Start again','opt',()=>start(),V);return;
+ }
+ const w=list[n];
+ if(mode==='card'){
+  const c=btn('','',()=>{flip=!flip;show()},V);c.id='card';
+  c.innerHTML=flip?back(w):front(w)+'<div class="small">Tap to see the answer</div>';
+  const r=document.createElement('div');r.className='row';V.appendChild(r);
+  btn('Not yet','',()=>next(w,false),r);
+  btn('I know it','main',()=>next(w,true),r);
+  return;
+ }
+ const d=$('dir').value,key=d==='je'?'e':d==='ej'?'j':'k';
+ V.innerHTML=`<div id="card">${front(w)}</div>`;
+ const others=shuffle(W.filter(x=>x[key]!==w[key]&&x.e!==w.e&&(d!=='jk'||x.j!==x.k))).slice(0,3);
+ let done=false;
+ shuffle([w,...others]).forEach(o=>{
+  const b=btn(o[key],'opt',()=>{
+   if(done)return;done=true;
+   const ok=o===w;
+   b.classList.add(ok?'ok':'no');b.textContent=(ok?'✓ ':'✗ ')+o[key];
+   [...V.querySelectorAll('.opt')].find(x=>x.dataset.i==w.i).classList.add('ok');
+   $('card').innerHTML=back(w);
+   btn('Next','opt main',()=>next(w,ok),V).focus();
+  },V);
+  b.dataset.i=o.i;if(key!=='e')b.lang='ja';
+ });
+}
+function next(w,ok){
+ if(ok){right++;weak.delete(w.i)}else{weak.add(w.i);missed.push(w)}
+ save();n++;flip=false;show();
+}
+$('mCard').onclick=()=>{mode='card';start()};
+$('mQuiz').onclick=()=>{mode='quiz';start()};
+$('set').onchange=$('dir').onchange=()=>start();
+sets();$('set').value='0';start();
+</script>
+</body>
+</html>
